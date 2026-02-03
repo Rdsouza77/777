@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>777</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: #00ff88;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 5px;
+    }
+    input, select, button {
+      width: 90%;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #00ff88;
+      color: #000;
+      font-weight: bold;
+    }
+    .item {
+      background: #111;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .saldo {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>777</h1>
+  <p>Controle de Gastos</p>
+
+  <div class="saldo" id="saldo">Saldo: R$ 0,00</div>
+
+  <input id="desc" placeholder="Descrição">
+  <input id="valor" type="number" placeholder="Valor (R$)">
+  
+  <select id="categoria">
+    <option>Alimentação</option>
+    <option>Transporte</option>
+    <option>Contas</option>
+    <option>Lazer</option>
+    <option>Outros</option>
+  </select>
+
+  <button onclick="add()">Adicionar</button>
+
+  <div id="lista"></div>
+
+<script>
+  let saldo = 0;
+
+  function add() {
+    const d = desc.value;
+    const v = Number(valor.value);
+    const c = categoria.value;
+
+    if (!d || !v) return;
+
+    saldo -= v;
+    atualizarSaldo();
+
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `<span>${d} (${c})</span><span>- R$ ${v.toFixed(2)}</span>`;
+    lista.appendChild(div);
+
+    desc.value = "";
+    valor.value = "";
+  }
+
+  function atualizarSaldo() {
+    document.getElementById("saldo").innerText =
+      "Saldo: R$ " + saldo.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
